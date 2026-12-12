@@ -1,3 +1,10 @@
+/**
+ * @file keypad.h
+ * @brief Header for keypad handling on the SimpleRPNCalc.
+ *
+ * Defines pin assignments, key enumeration, shift states, and public API for
+ * initializing the keypad matrix, scanning keys, and updating shift LEDs.
+ */
 #ifndef KEYPAD_H
 #define KEYPAD_H
 

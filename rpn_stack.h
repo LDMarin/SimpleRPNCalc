@@ -1,3 +1,10 @@
+/**
+ * @file rpn_stack.h
+ * @brief Header defining the RPN stack data structures and function prototypes.
+ *
+ * This header declares the RPN_Stack structure, InputBuffer, global variables,
+ * and the public API for stack manipulation, math utilities, and register storage.
+ */
 #ifndef RPN_STACK_H
 #define RPN_STACK_H
 
