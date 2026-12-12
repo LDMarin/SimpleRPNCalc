@@ -20,7 +20,6 @@ bool mode_polar = false;
 double last_x = 0.0;
 double registers[25] = {0.0};
 
- */
 /**
  * @brief stack_push function.
  */
@@ -428,7 +427,7 @@ void rpn_view_stack(void)
         {
             flash_y[display_idx--] = CODE_B_DASH;
         }
- */
+
         else if (c >= '0' && c <= '9')
         {
             flash_y[display_idx] = c - '0';

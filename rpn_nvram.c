@@ -22,7 +22,6 @@ bool is_sleeping = false;
 // OPTIMIZATION: Keep a lightweight RAM cache of the last written physical EEPROM state
 static CalculatorState last_saved_cache;
 
- */
 /**
  * @brief nvram_reset_timer function.
  */
