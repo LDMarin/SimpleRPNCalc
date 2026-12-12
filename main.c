@@ -6,12 +6,7 @@
 #include <math.h>
 
 /**
- * @file main.c
- * @brief Entry point for the SimpleRPNCalc firmware.
- *
- * This file initializes peripherals, handles key scanning and state transitions,
- * and routes keypad events to the RPN stack logic. It also manages power‑saving
- * and display updates via the MAX7219 driver.
+  * @brief main function.
  */
 int main(void)
 {

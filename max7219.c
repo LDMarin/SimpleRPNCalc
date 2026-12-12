@@ -1,10 +1,3 @@
-/**
- * @file max7219.c
- * @brief Implementation of MAX7219 driver for the SimpleRPNCalc.
- *
- * Provides initialization, register write helpers, display formatting and
- * brightness control. The code is written for the Raspberry Pi Pico SDK.
- */
 #include "max7219.h"
 #include "rpn_stack.h"
 #include "pico/stdlib.h"
@@ -23,6 +16,10 @@ const uint8_t CMD_SHUTDOWN = 12;
 const uint8_t CMD_DISPLAYTEST = 15;
 extern uint8_t current_intensity;
 
+ */
+/**
+ * @brief cs_select function.
+ */
 static inline void cs_select(void)
 {
     asm volatile("nop \n nop \n nop");
@@ -30,6 +27,9 @@ static inline void cs_select(void)
     asm volatile("nop \n nop \n nop");
 }
 
+/**
+ * @brief cs_deselect function.
+ */
 static inline void cs_deselect(void)
 {
     asm volatile("nop \n nop \n nop");
@@ -37,6 +37,9 @@ static inline void cs_deselect(void)
     asm volatile("nop \n nop \n nop");
 }
 
+/**
+ * @brief write_register_all function.
+ */
 void write_register_all(uint8_t reg, uint8_t data)
 {
     uint8_t buf[2] = {reg, data};
@@ -48,6 +51,9 @@ void write_register_all(uint8_t reg, uint8_t data)
     cs_deselect();
 }
 
+/**
+ * @brief write_register_dual function.
+ */
 void write_register_dual(uint8_t reg, uint8_t data_y, uint8_t data_x)
 {
     uint8_t buf[4] = {reg, data_y, reg, data_x};
@@ -56,6 +62,9 @@ void write_register_dual(uint8_t reg, uint8_t data_y, uint8_t data_x)
     cs_deselect();
 }
 
+/**
+ * @brief clear_display function.
+ */
 void clear_display(void)
 {
     for (int i = 0; i < 8; i++)
@@ -64,6 +73,9 @@ void clear_display(void)
     }
 }
 
+/**
+ * @brief max7219_init function.
+ */
 void max7219_init(void)
 {
     spi_init(spi_default, 5 * 1000 * 1000);
@@ -83,6 +95,9 @@ void max7219_init(void)
     clear_display();
 }
 
+/**
+ * @brief format_double_to_code_b function.
+ */
 void format_double_to_code_b(double value, uint8_t *digits_out)
 {
     char str_buf[32];
@@ -115,6 +130,7 @@ void format_double_to_code_b(double value, uint8_t *digits_out)
                 {
                     digits_out[display_idx--] = CODE_B_DASH;
                 }
+ */
                 else if (c >= '0' && c <= '9')
                 {
                     digits_out[display_idx] = c - '0';
@@ -157,6 +173,7 @@ void format_double_to_code_b(double value, uint8_t *digits_out)
         {
             digits_out[display_idx--] = CODE_B_DASH;
         }
+ */
         else if (c >= '0' && c <= '9')
         {
             digits_out[display_idx] = c - '0';
@@ -167,6 +184,7 @@ void format_double_to_code_b(double value, uint8_t *digits_out)
             }
             display_idx--;
         }
+ */
         else if (c == '.')
         {
             digits_out[display_idx] = 0 | DP_BIT;
@@ -176,6 +194,9 @@ void format_double_to_code_b(double value, uint8_t *digits_out)
     }
 }
 
+/**
+ * @brief format_string_to_code_b function.
+ */
 void format_string_to_code_b(const char *str, uint8_t *digits_out)
 {
     for (int i = 0; i < 8; i++)
@@ -191,6 +212,7 @@ void format_string_to_code_b(const char *str, uint8_t *digits_out)
         {
             digits_out[display_idx--] = CODE_B_DASH;
         }
+ */
         else if (c >= '0' && c <= '9')
         {
             digits_out[display_idx] = c - '0';
@@ -201,6 +223,7 @@ void format_string_to_code_b(const char *str, uint8_t *digits_out)
             }
             display_idx--;
         }
+ */
         else if (c == '.')
         {
             digits_out[display_idx] = 0 | DP_BIT;
@@ -210,6 +233,9 @@ void format_string_to_code_b(const char *str, uint8_t *digits_out)
     }
 }
 
+/**
+ * @brief refresh_hardware_display function.
+ */
 void refresh_hardware_display(void)
 {
     uint8_t digits_x[8];
@@ -222,6 +248,7 @@ void refresh_hardware_display(void)
         for (int i = 0; i < 8; i++)
             digits_x[i] = CODE_B_DASH;
     }
+ */
     else if (input.is_editing)
     {
         format_string_to_code_b(input.buffer, digits_x);
@@ -237,6 +264,9 @@ void refresh_hardware_display(void)
     }
 }
 
+/**
+ * @brief max7219_set_brightness function.
+ */
 void max7219_set_brightness(uint8_t intensity)
 {
     if (intensity > 15)

@@ -11,6 +11,9 @@ const KeyId KEY_MAP_ID[NUM_ROWS][NUM_COLS] = {
     {KEY_PLUS, KEY_MINUS, KEY_MULT, KEY_DIV}};
 
 // Translates a structured ID back into an entry character asset safely
+/**
+ * @brief get_symbol_from_id function.
+ */
 static char get_symbol_from_id(KeyId id)
 {
     switch (id)
@@ -52,6 +55,9 @@ static char get_symbol_from_id(KeyId id)
     }
 }
 
+/**
+ * @brief keypad_init function.
+ */
 void keypad_init(void)
 {
     gpio_init(PIN_LED_F);
@@ -85,6 +91,9 @@ void keypad_init(void)
     gpio_pull_up(PIN_SHIFT_G);
 }
 
+/**
+ * @brief update_shift_led function.
+ */
 void update_shift_led(ShiftState state)
 {
     if (state == SHIFT_F)
@@ -92,6 +101,7 @@ void update_shift_led(ShiftState state)
         gpio_put(PIN_LED_F, 0);
         gpio_put(PIN_LED_G, 1);
     }
+
     else if (state == SHIFT_G)
     {
         gpio_put(PIN_LED_F, 1);
@@ -104,6 +114,9 @@ void update_shift_led(ShiftState state)
     }
 }
 
+/**
+ * @brief scan_keypad function.
+ */
 KeyPress scan_keypad(void)
 {
     KeyPress result = {KEY_NONE, '\0', SHIFT_NONE};

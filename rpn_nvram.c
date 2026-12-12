@@ -22,6 +22,10 @@ bool is_sleeping = false;
 // OPTIMIZATION: Keep a lightweight RAM cache of the last written physical EEPROM state
 static CalculatorState last_saved_cache;
 
+ */
+/**
+ * @brief nvram_reset_timer function.
+ */
 void nvram_reset_timer(void)
 {
     last_activity_time = to_ms_since_boot(get_absolute_time());
@@ -29,6 +33,9 @@ void nvram_reset_timer(void)
 }
 
 // Internal helper to pack variables into a target structure
+/**
+ * @brief pack_current_state function.
+ */
 static void pack_current_state(CalculatorState *dest)
 {
     dest->magic = NVRAM_MAGIC;
@@ -50,6 +57,9 @@ static void pack_current_state(CalculatorState *dest)
     dest->reserved[2] = 0;
 }
 
+/**
+ * @brief execute_eeprom_write function.
+ */
 static void execute_eeprom_write(void)
 {
     CalculatorState current_state;
@@ -87,6 +97,9 @@ static void execute_eeprom_write(void)
     memcpy(&last_saved_cache, &current_state, STATE_SIZE);
 }
 
+/**
+ * @brief nvram_force_sleep function.
+ */
 void nvram_force_sleep(void)
 {
     write_register_all(CMD_SHUTDOWN, 0);
@@ -98,6 +111,9 @@ void nvram_force_sleep(void)
     execute_eeprom_write();
 }
 
+/**
+ * @brief nvram_init function.
+ */
 void nvram_init(void)
 {
     i2c_init(I2C_PORT, 400 * 1000);
@@ -143,6 +159,9 @@ void nvram_init(void)
     is_sleeping = false;
 }
 
+/**
+ * @brief nvram_check_timeout function.
+ */
 void nvram_check_timeout(void)
 {
     if (is_sleeping)

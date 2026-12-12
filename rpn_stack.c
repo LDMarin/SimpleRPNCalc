@@ -20,6 +20,10 @@ bool mode_polar = false;
 double last_x = 0.0;
 double registers[25] = {0.0};
 
+ */
+/**
+ * @brief stack_push function.
+ */
 void stack_push(double value)
 {
     stack.t = stack.z;
@@ -28,6 +32,9 @@ void stack_push(double value)
     stack.x = value;
 }
 
+/**
+ * @brief stack_pop function.
+ */
 double stack_pop(void)
 {
     double value = stack.x;
@@ -37,6 +44,9 @@ double stack_pop(void)
     return value;
 }
 
+/**
+ * @brief input_add_char function.
+ */
 void input_add_char(char c)
 {
     if (!input.is_editing)
@@ -69,6 +79,9 @@ void input_add_char(char c)
     stack.x = atof(input.buffer);
 }
 
+/**
+ * @brief rpn_enter function.
+ */
 void rpn_enter(void)
 {
     if (input.is_editing)
@@ -86,6 +99,9 @@ void rpn_enter(void)
     }
 }
 
+/**
+ * @brief rpn_execute_operator function.
+ */
 void rpn_execute_operator(char op)
 {
     if (input.is_editing)
@@ -138,6 +154,9 @@ void rpn_execute_operator(char op)
     lift_enabled = false;
 }
 
+/**
+ * @brief rpn_rect_to_polar function.
+ */
 void rpn_rect_to_polar(void)
 {
     double x = stack.x;
@@ -155,6 +174,9 @@ void rpn_rect_to_polar(void)
     stack.y = theta; // Y register gets angle
 }
 
+/**
+ * @brief rpn_polar_to_rect function.
+ */
 void rpn_polar_to_rect(void)
 {
     double r = stack.x;
@@ -173,6 +195,9 @@ void rpn_polar_to_rect(void)
     stack.y = y; // Y register gets vertical component
 }
 
+/**
+ * @brief rpn_toggle_coordinates function.
+ */
 void rpn_toggle_coordinates(void)
 {
     if (!mode_polar)
@@ -214,6 +239,9 @@ void rpn_toggle_coordinates(void)
     }
 }
 
+/**
+ * @brief rpn_roll_down function.
+ */
 void rpn_roll_down(void)
 {
     double temp = stack.x;
@@ -225,6 +253,9 @@ void rpn_roll_down(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_roll_up function.
+ */
 void rpn_roll_up(void)
 {
     double temp = stack.t;
@@ -236,6 +267,9 @@ void rpn_roll_up(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_integer_part function.
+ */
 void rpn_integer_part(void)
 {
     double int_part;
@@ -243,6 +277,9 @@ void rpn_integer_part(void)
     stack.x = int_part;
 }
 
+/**
+ * @brief rpn_fractional_part function.
+ */
 void rpn_fractional_part(void)
 {
     double int_part;
@@ -250,6 +287,9 @@ void rpn_fractional_part(void)
     stack.x = frac_part;
 }
 
+/**
+ * @brief rpn_factorial function.
+ */
 void rpn_factorial(void)
 {
     if (input.is_editing)
@@ -289,6 +329,9 @@ void rpn_factorial(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_change_sign function.
+ */
 void rpn_change_sign(void)
 {
     if (input.is_editing)
@@ -320,6 +363,9 @@ void rpn_change_sign(void)
     }
 }
 
+/**
+ * @brief rpn_last_x function.
+ */
 void rpn_last_x(void)
 {
     if (input.is_editing)
@@ -341,6 +387,9 @@ void rpn_last_x(void)
     lift_enabled = true; // Allows the user to immediately type a new number over it
 }
 
+/**
+ * @brief rpn_view_stack function.
+ */
 void rpn_view_stack(void)
 {
     if (input.is_editing)
@@ -379,6 +428,7 @@ void rpn_view_stack(void)
         {
             flash_y[display_idx--] = CODE_B_DASH;
         }
+ */
         else if (c >= '0' && c <= '9')
         {
             flash_y[display_idx] = c - '0';
@@ -433,6 +483,9 @@ void rpn_view_stack(void)
     lift_enabled = true; // Corrected to enable lift based on bench tests!
 }
 
+/**
+ * @brief rpn_reciprocal function.
+ */
 void rpn_reciprocal(void)
 {
     if (input.is_editing)
@@ -453,6 +506,9 @@ void rpn_reciprocal(void)
     }
 }
 
+/**
+ * @brief rpn_power function.
+ */
 void rpn_power(void)
 {
     if (input.is_editing)
@@ -488,6 +544,9 @@ void rpn_power(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_percentage function.
+ */
 void rpn_percentage(void)
 {
     if (input.is_editing)
@@ -506,6 +565,9 @@ void rpn_percentage(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_percent_difference function.
+ */
 void rpn_percent_difference(void)
 {
     if (input.is_editing)
@@ -531,6 +593,9 @@ void rpn_percent_difference(void)
     lift_enabled = true;
 }
 
+/**
+ * @brief rpn_store_register function.
+ */
 void rpn_store_register(int reg_idx)
 {
     if (reg_idx >= 0 && reg_idx < 25)
@@ -544,6 +609,9 @@ void rpn_store_register(int reg_idx)
     }
 }
 
+/**
+ * @brief rpn_recall_register function.
+ */
 void rpn_recall_register(int reg_idx)
 {
     if (reg_idx >= 0 && reg_idx < 25)
@@ -573,6 +641,9 @@ void rpn_recall_register(int reg_idx)
 }
 
 // --- FIXED: Upgraded with abstract enum & symbol properties ---
+/**
+ * @brief capture_two_digits function.
+ */
 int capture_two_digits(void)
 {
     uint8_t flash_y[8];
