@@ -1,3 +1,10 @@
+/**
+ * @file max7219.c
+ * @brief Implementation of MAX7219 driver for the SimpleRPNCalc.
+ *
+ * Provides initialization, register write helpers, display formatting and
+ * brightness control. The code is written for the Raspberry Pi Pico SDK.
+ */
 #include "max7219.h"
 #include "rpn_stack.h"
 #include "pico/stdlib.h"

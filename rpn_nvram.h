@@ -1,3 +1,10 @@
+/**
+ * @file rpn_nvram.h
+ * @brief Header for non‑volatile RAM (EEPROM) handling.
+ *
+ * Declares the `CalculatorState` structure, magic number, and public API for
+ * initializing, checking timeouts, and managing power‑down state.
+ */
 #ifndef RPN_NVRAM_H
 #define RPN_NVRAM_H
 
